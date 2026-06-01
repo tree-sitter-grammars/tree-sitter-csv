@@ -1,0 +1,26 @@
+// tsv grammar for tree-sitter (native DSL).
+// Translated from common/define-grammar.js.
+
+grammar {
+    language: "tsv",
+}
+
+rule document {
+    seq(
+        repeat(seq(row, regexp(r"\r|\r\n|\n"))),
+        optional(row),
+    )
+}
+
+rule row { seq(field, repeat(seq("\t", field))) }
+rule field { choice(text, number, float, boolean) }
+
+rule number { choice(regexp(r"\d+"), regexp(r"0[xX][0-9a-fA-F]+")) }
+rule float { choice(regexp(r"\d*\.\d+"), regexp(r"\d+\.\d*")) }
+rule boolean { choice("true", "false") }
+rule text {
+    token(choice(
+        regexp(r"[^\t\r\n]*"),
+        seq("\"", repeat(choice(regexp(r#"[^"]"#), "\"\"")), "\""),
+    ))
+}
