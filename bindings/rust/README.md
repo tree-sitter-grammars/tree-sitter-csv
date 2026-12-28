@@ -8,11 +8,11 @@ way.)
 
 ```toml
 [dependencies]
-tree-sitter = "0.20.10"
+tree-sitter = "0.25"
 tree-sitter-csv = "1.2.0"
 ```
 
-Typically, you will use the [language][language func] function to add this
+Typically, you will use the [LANGUAGE_CSV][] constant to add this
 grammar to a tree-sitter [Parser][], and then use the parser to parse some code:
 
 ```rust
@@ -20,14 +20,14 @@ let code = r#"
 Hello,World
 "#;
 let mut parser = Parser::new();
-parser.set_language(tree_sitter_csv::language_csv()).expect("Error loading CSV grammar");
+parser.set_language(&tree_sitter_csv::LANGUAGE_CSV.into()).expect("Error loading CSV grammar");
 let parsed = parser.parse(code, None);
 ```
 
 If you have any questions, please reach out to us in the [tree-sitter
 discussions] page.
 
-[language func]: https://docs.rs/tree-sitter-csv/*/tree_sitter_csv/fn.language.html
+[LANGUAGE_CSV]: https://docs.rs/tree-sitter-csv/*/tree_sitter_csv/constant.LANGUAGE_CSV.html
 [Parser]: https://docs.rs/tree-sitter/*/tree_sitter/struct.Parser.html
 [tree-sitter]: https://tree-sitter.github.io/
 [tree-sitter crate]: https://crates.io/crates/tree-sitter
