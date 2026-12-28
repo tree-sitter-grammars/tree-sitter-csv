@@ -7,5 +7,7 @@ module.exports =
     : require("node-gyp-build")(root);
 
 try {
-  module.exports.nodeTypeInfo = require("../../src/node-types.json");
+  module.exports.csv.nodeTypeInfo = require("../../csv/src/node-types.json");
+  module.exports.psv.nodeTypeInfo = require("../../psv/src/node-types.json");
+  module.exports.tsv.nodeTypeInfo = require("../../tsv/src/node-types.json");
 } catch (_) {}
