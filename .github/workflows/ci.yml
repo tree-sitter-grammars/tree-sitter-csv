@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:
@@ -21,12 +21,10 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Set up repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
+        uses: tree-sitter/setup-action/cli@v2
 
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
@@ -40,12 +38,10 @@ jobs:
         parser: [csv, psv, tsv]
     steps:
       - name: Set up repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
+        uses: tree-sitter/setup-action/cli@v2
 
       - name: Build parser
         run: tree-sitter build ${{matrix.parser}} -o ${{matrix.parser}}.so
@@ -54,4 +50,4 @@ jobs:
         run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
 
       - name: Check queries
-        run: ./ts_query_ls check ${{matrix.parser}}/queries/
+        run: ./ts_query_ls check -f ${{matrix.parser}}/queries/
