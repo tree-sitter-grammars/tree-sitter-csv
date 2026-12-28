@@ -19,9 +19,12 @@ type NodeInfo =
     });
 
 type Language = {
+  name: string;
   language: unknown;
   nodeTypeInfo: NodeInfo[];
 };
 
-declare const language: Language;
-export = language;
+declare const csv: Language;
+declare const psv: Language;
+declare const tsv: Language;
+export = {csv, psv, tsv};
