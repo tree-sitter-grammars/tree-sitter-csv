@@ -5,9 +5,10 @@ endif
 LANGUAGE_NAME := tree-sitter-csv
 HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-csv
 VERSION := 1.2.0
+DESCRIPTION := CSV, PSV, TSV grammars for tree-sitter
 
 # repository
-SRC_DIR := src
+SRC_DIR := csv/src
 
 TS ?= tree-sitter
 
@@ -67,7 +68,7 @@ $(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in
 		-e 's|@CMAKE_INSTALL_PREFIX@|$(PREFIX)|' $< > $@
 
 $(PARSER): $(SRC_DIR)/grammar.json
-	$(TS) generate $^
+	$(TS) generate -o $(SRC_DIR) $^
 
 install: all
 	install -d '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/csv '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter '$(DESTDIR)$(PCLIBDIR)' '$(DESTDIR)$(LIBDIR)'
@@ -77,8 +78,8 @@ install: all
 	install -m755 lib$(LANGUAGE_NAME).$(SOEXT) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER)
 	ln -sf lib$(LANGUAGE_NAME).$(SOEXTVER) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER_MAJOR)
 	ln -sf lib$(LANGUAGE_NAME).$(SOEXTVER_MAJOR) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXT)
-ifneq ($(wildcard queries/*.scm),)
-	install -m644 queries/*.scm '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/csv
+ifneq ($(wildcard csv/queries/*.scm),)
+	install -m644 csv/queries/*.scm '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/csv
 endif
 
 uninstall:

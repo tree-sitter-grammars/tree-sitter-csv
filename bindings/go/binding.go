@@ -1,10 +1,7 @@
 package tree_sitter_csv
 
 // #cgo CFLAGS: -std=c11 -fPIC
-// #include "../../src/parser.c"
-// #if __has_include("../../src/scanner.c")
-// #include "../../src/scanner.c"
-// #endif
+// #include "../../csv/src/parser.c"
 import "C"
 
 import "unsafe"
