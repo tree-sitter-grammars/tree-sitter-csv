@@ -5,7 +5,11 @@ fn main() {
     let tsv_dir = root_dir.join("tsv").join("src");
 
     let mut c_config = cc::Build::new();
-    c_config.include(&csv_dir);
+    c_config.std("c11").include(&csv_dir);
+
+    #[cfg(target_env = "msvc")]
+    c_config.flag("-utf-8");
+
     c_config
         .flag_if_supported("-Wno-unused-parameter")
         .flag_if_supported("-Wno-unused-but-set-variable")
@@ -20,5 +24,5 @@ fn main() {
         println!("cargo:rerun-if-changed={}", path.to_str().unwrap());
     }
 
-    c_config.compile("parser");
+    c_config.compile("tree-sitter-csv");
 }
