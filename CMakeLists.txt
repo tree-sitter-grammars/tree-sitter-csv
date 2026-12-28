@@ -19,19 +19,16 @@ include(GNUInstallDirs)
 
 find_program(TREE_SITTER_CLI tree-sitter DOC "Tree-sitter CLI")
 
-add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
-                   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/csv/src/parser.c"
+                   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/csv/src/grammar.json"
                    COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
                             --abi=${TREE_SITTER_ABI_VERSION}
-                   WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                   WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/csv"
                    COMMENT "Generating parser.c")
 
-add_library(tree-sitter-csv src/parser.c)
-if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/scanner.c)
-  target_sources(tree-sitter-csv PRIVATE src/scanner.c)
-endif()
+add_library(tree-sitter-csv csv/src/parser.c)
 target_include_directories(tree-sitter-csv
-                           PRIVATE src
+                           PRIVATE csv/src
                            INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/bindings/c>
                                      $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
@@ -57,7 +54,7 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-csv.pc"
 install(TARGETS tree-sitter-csv
         LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
 
-file(GLOB QUERIES queries/*.scm)
+file(GLOB QUERIES csv/queries/*.scm)
 install(FILES ${QUERIES}
         DESTINATION "${CMAKE_INSTALL_DATADIR}/tree-sitter/queries/csv")
 
