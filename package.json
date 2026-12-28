@@ -16,8 +16,6 @@
     "nan": "^2.17.0"
   },
   "devDependencies": {
-    "eslint": "^8.47.0",
-    "eslint-config-google": "^0.14.0",
     "tree-sitter-cli": "^0.25.10"
   },
   "scripts": {
@@ -25,7 +23,6 @@
     "build-csv": "cd csv && npx tree-sitter generate --no-bindings",
     "build-psv": "cd psv && npx tree-sitter generate --no-bindings",
     "build-tsv": "cd tsv && npx tree-sitter generate --no-bindings",
-    "lint": "eslint common/define-grammar.js csv/grammar.js tsv/grammar.js",
     "test-load": "node -e \"console.log(require('./csv').name, require('./psv').name, require('./tsv').name)\"",
     "test": "npx tree-sitter test"
   }
